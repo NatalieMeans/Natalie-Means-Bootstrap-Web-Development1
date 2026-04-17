@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Insights - Data Visualization</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .nav-container {
+            background-color: #2D5016;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-title {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2D5016;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .section {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            color: #2D5016;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #52B788;
+            padding-bottom: 0.5rem;
+        }
+
+        .section p {
+            color: #555;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .tableau-container {
+            width: 100%;
+            padding: 20px 0;
+            background-color: #fafbfc;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .tableau-placeholder {
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, #52B788 0%, #2D5016 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .placeholder-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .placeholder-content p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .embed-code {
+            background-color: #f5f5f5;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            color: #333;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #52B788 0%, #2D5016 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .info-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+        }
+
+        footer {
+            background-color: #1B4332;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: #52B788;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .nav-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 1rem;
+            }
+
+            .nav-links a {
+                margin-left: 0;
+                font-size: 0.9rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+
+            .section h2 {
+                font-size: 1.4rem;
+            }
+
+            .tableau-placeholder {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="nav-content">
+            <a href="index.html" class="nav-title">Travel Adventures</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="travel.html">Travel</a>
+                <a href="about.html">Resume</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <header>
+            <h1>📊 Travel Insights Dashboard</h1>
+            <p class="subtitle">Explore travel statistics and destination data through interactive visualizations</p>
+        </header>
+
+        <!-- Main Tableau Section -->
+        <section class="section">
+            <h2>🌍 Interactive Travel Data Visualization</h2>
+            <p>Explore global travel and destination information with this interactive dashboard. Discover key metrics about countries and travel hotspots around the world.</p>
+            
+            <div class="tableau-container">
+                <div class='tableauPlaceholder' id='viz1776391050378' style='position: relative'>
+                    <noscript>
+                        <a href='#'><img alt='General Info (2) ' src='https://public.tableau.com/static/images/Co/CountryInfoDashboard/GeneralInfo2/1_rss.png' style='border: none' /></a>
+                    </noscript>
+                    <object class='tableauViz' style='display:none;'>
+                        <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> 
+                        <param name='embed_code_version' value='3' /> 
+                        <param name='site_root' value='' />
+                        <param name='name' value='CountryInfoDashboard&#47;GeneralInfo2' />
+                        <param name='tabs' value='no' />
+                        <param name='toolbar' value='yes' />
+                        <param name='static_image' value='https://public.tableau.com/static/images/Co/CountryInfoDashboard/GeneralInfo2/1.png' /> 
+                        <param name='animate_transition' value='yes' />
+                        <param name='display_static_image' value='yes' />
+                        <param name='display_spinner' value='yes' />
+                        <param name='display_overlay' value='yes' />
+                        <param name='display_count' value='yes' />
+                        <param name='language' value='en-US' />
+                    </object>
+                </div>
+                <script type='text/javascript'>
+                    var divElement = document.getElementById('viz1776391050378');
+                    var vizElement = divElement.getElementsByTagName('object')[0];
+                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='100%';vizElement.style.height='768px';} 
+                    else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='100%';vizElement.style.height='768px';} 
+                    else { vizElement.style.width='100%';vizElement.style.height='1500px';}
+                    var scriptElement = document.createElement('script');
+                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+                </script>
+            </div>
+
+            <div class="embed-code">
+                <strong>Dashboard Overview:</strong><br>
+                This country information dashboard provides comprehensive travel and destination data, including tourism metrics, economic indicators, and key travel information for destinations worldwide.
+            </div>
+        </section>
+
+        <!-- Additional Insights Section -->
+        <section class="section">
+            <h2>✈️ Featured Destination Countries</h2>
+            <p>Explore key travel destinations with detailed country profiles. Compare population, languages, geography, and cultural information to help plan your next adventure:</p>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🏆 Featured Countries</h3>
+                    <p>Curated selection of popular travel destinations from around the globe</p>
+                </div>
+                <div class="info-card">
+                    <h3>🗣️ Languages & Culture</h3>
+                    <p>Official languages and cultural insights for each destination</p>
+                </div>
+                <div class="info-card">
+                    <h3>📊 Population & Size</h3>
+                    <p>Country populations and geographic scale for travel planning</p>
+                </div>
+                <div class="info-card">
+                    <h3>🌍 Country Profiles</h3>
+                    <p>Key facts and information about each featured destination</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="section">
+            <h2>💡 Planning Your Trip with Country Data</h2>
+            <p><strong>Compare Destinations:</strong> Use the country information to compare population sizes, languages, and geography across different destinations.</p>
+            <p><strong>Language Preparation:</strong> Learn about the primary languages spoken in your destination to prepare for your travels.</p>
+            <p><strong>Cultural Understanding:</strong> Understanding country demographics helps you appreciate cultural differences and travel more respectfully.</p>
+            <p><strong>Travel Planning:</strong> Use this data alongside the <a href="currency-converter.html">currency converter tool</a> to budget and plan your international trip.</p>
+        </section>
+
+        <!-- Additional Information Section -->
+        <section class="section">
+            <h2>📋 Explore More Destinations</h2>
+            <p>Want to learn about more countries? Visit <a href="https://public.tableau.com/views" target="_blank">Tableau Public</a> to explore thousands of visualizations on travel, tourism, geography, and country data.</p>
+            <p>Other helpful resources for travel planning:</p>
+            <ul style="margin-left: 2rem; margin-top: 1rem;">
+                <li>🗺️ Interactive world maps and geography data</li>
+                <li>✈️ Flight routes and international travel networks</li>
+                <li>🏨 Hotel and accommodation information</li>
+                <li>🎒 Travel guides for featured destinations</li>
+                <li>💱 Currency and exchange rate comparisons</li>
+                <li>🚆 Transportation options by country</li>
+            </ul>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Travel Adventures. Created as part of a comprehensive travel-themed web project.</p>
+        <p><a href="travel.html">← Back to Travel Page</a> | <a href="currency-converter.html">Currency Converter →</a></p>
+    </footer>
+</body>
+</html>
